@@ -1,0 +1,232 @@
+---
+const navItems = [
+  { label: 'Hotel', href: '#habitaciones' },
+  { label: 'Balneario', href: '#balneario' },
+  { label: 'Servicios', href: '#servicios' },
+  { label: 'Galería', href: '#galeria' },
+  { label: 'Contacto', href: '#contacto' },
+];
+---
+
+<!-- Header fijo con efecto glass progresivo -->
+<header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500" data-scrolled="false">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20 md:h-24">
+      <!-- Logo: solo el logo, la imagen ya tiene el nombre Flamingos -->
+      <a href="/" class="flex items-center gap-3 group">
+        <img src="/imgs/logo-top.png" alt="Balneario Flamingos" class="h-12 md:h-14 w-auto transition-all duration-500" />
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1">
+        {
+          navItems.map((item) => (
+            <a
+              href={item.href}
+              class="nav-link px-4 py-2 text-sm font-medium rounded-lg transition-all duration-300"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+        <a
+          href="https://wa.me/5217797961737?text=Hola!+Quiero+reservar+en+Balneario+Flamingos"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-header-cta ml-4 px-6 py-2.5 font-semibold rounded-full text-sm shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300"
+        >
+          Reservar Ahora
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-toggle" class="lg:hidden flex flex-col gap-1.5 p-2 rounded-lg transition-colors" aria-label="Abrir menú">
+        <span class="menu-bar block w-6 h-0.5 rounded-full transition-all duration-300"></span>
+        <span class="menu-bar block w-6 h-0.5 rounded-full transition-all duration-300"></span>
+        <span class="menu-bar block w-6 h-0.5 rounded-full transition-all duration-300"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="lg:hidden hidden">
+    <div class="mx-4 mb-4 rounded-2xl overflow-hidden mobile-menu-panel">
+      <div class="py-4 px-2 space-y-1">
+        {
+          navItems.map((item) => (
+            <a
+              href={item.href}
+              class="mobile-nav-link block px-4 py-3 min-h-[44px] text-base font-medium rounded-xl transition-all"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+        <a
+          href="https://wa.me/5217797961737?text=Hola!+Quiero+reservar+en+Balneario+Flamingos"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="block mx-2 mt-3 px-6 py-3 font-semibold rounded-full text-center text-sm shadow-lg transition-all btn-header-cta"
+        >
+          Reservar Ahora
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuBars = document.querySelectorAll('.menu-bar');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+  let isOpen = false;
+
+  // Scroll handler: puro data attribute, las transiciones vienen del CSS
+  window.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset > 80;
+    navbar.dataset.scrolled = String(scrolled);
+  });
+
+  // Mobile menu toggle
+  menuToggle?.addEventListener('click', () => {
+    isOpen = !isOpen;
+    mobileMenu?.classList.toggle('hidden');
+    mobileMenu?.classList.toggle('block');
+    menuToggle.classList.toggle('active');
+
+    if (isOpen) {
+      menuBars[0]?.classList.add('rotate-45', 'translate-y-[7px]');
+      menuBars[1]?.classList.add('opacity-0');
+      menuBars[2]?.classList.add('-rotate-45', '-translate-y-[7px]');
+    } else {
+      menuBars[0]?.classList.remove('rotate-45', 'translate-y-[7px]');
+      menuBars[1]?.classList.remove('opacity-0');
+      menuBars[2]?.classList.remove('-rotate-45', '-translate-y-[7px]');
+    }
+  });
+
+  // Close mobile menu on link click
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      isOpen = false;
+      mobileMenu?.classList.add('hidden');
+      mobileMenu?.classList.remove('block');
+      menuToggle?.classList.remove('active');
+      menuBars[0]?.classList.remove('rotate-45', 'translate-y-[7px]');
+      menuBars[1]?.classList.remove('opacity-0');
+      menuBars[2]?.classList.remove('-rotate-45', '-translate-y-[7px]');
+    });
+  });
+</script>
+
+<style>
+  /* ==========================================
+     ESTADOS DEL NAVBAR (via data attribute)
+     ========================================== */
+  #navbar[data-scrolled="false"] {
+    background: transparent;
+    border-bottom: 1px solid transparent;
+  }
+  #navbar[data-scrolled="false"] .logo-img {
+    filter: brightness(1);
+  }
+
+  #navbar[data-scrolled="true"] {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 0, 123, 0.08);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.06);
+  }
+
+  /* Nav links: estado inicial (sobre hero oscuro) */
+  /* Nav link: wrapper relative para el indicador */
+  .nav-link {
+    position: relative;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateX(-50%);
+    opacity: 0;
+  }
+  .nav-link:hover::after {
+    width: 60%;
+    opacity: 1;
+  }
+
+  #navbar[data-scrolled="false"] .nav-link {
+    color: rgba(255, 255, 255, 0.85);
+  }
+  #navbar[data-scrolled="false"] .nav-link:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Nav links: estado scrolleado (fondo claro) */
+  #navbar[data-scrolled="true"] .nav-link {
+    color: rgba(30, 41, 59, 0.75);
+  }
+  #navbar[data-scrolled="true"] .nav-link:hover {
+    color: #FF007B;
+    background: rgba(255, 0, 123, 0.06);
+  }
+
+  /* CTA button: estado sobre hero */
+  #navbar[data-scrolled="false"] .btn-header-cta {
+    background: white;
+    color: #CC0062;
+  }
+  #navbar[data-scrolled="false"] .btn-header-cta:hover {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  /* CTA button: estado scrolleado */
+  #navbar[data-scrolled="true"] .btn-header-cta {
+    background: linear-gradient(135deg, #FF007B, #CC0062);
+    color: white;
+  }
+  #navbar[data-scrolled="true"] .btn-header-cta:hover {
+    box-shadow: 0 8px 25px rgba(255, 0, 123, 0.35);
+  }
+
+  /* Menu bars: estado inicial */
+  #navbar[data-scrolled="false"] .menu-bar {
+    background: white;
+  }
+
+  #navbar[data-scrolled="true"] .menu-bar {
+    background: #334155;
+  }
+
+  #menu-toggle.active .menu-bar {
+    background: #334155 !important;
+  }
+
+  /* Mobile menu panel */
+  .mobile-menu-panel {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 0, 123, 0.08);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+  }
+
+  #navbar[data-scrolled="false"] .mobile-nav-link {
+    color: #1e293b;
+  }
+  #navbar[data-scrolled="false"] .mobile-nav-link:hover {
+    background: rgba(255, 0, 123, 0.06);
+    color: #FF007B;
+  }
+</style>

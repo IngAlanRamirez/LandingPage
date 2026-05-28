@@ -1,0 +1,52 @@
+---
+const fotos = [
+  { src: '/imgs/balneario-aerea.jpg', alt: 'Vista aérea del balneario', span: 'col-span-2 row-span-1 md:col-span-2 md:row-span-2' },
+  { src: '/imgs/balneario-albercas.jpg', alt: 'Albercas', span: 'col-span-1 row-span-1' },
+  { src: 'https://images.unsplash.com/photo-1551918120-9739cb430c6d?q=80&w=600', alt: 'Áreas verdes', span: 'col-span-1 row-span-1' },
+  { src: '/imgs/hotel-estandar.jpg', alt: 'Habitaciones', span: 'col-span-1 row-span-1' },
+  { src: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?q=80&w=600', alt: 'Piscina al atardecer', span: 'col-span-1 row-span-1' },
+  { src: '/imgs/balneario-entrada.jpg', alt: 'Entrada del balneario', span: 'col-span-1 row-span-1' },
+  { src: '/imgs/balneario-familia.jpg', alt: 'Familia disfrutando', span: 'col-span-2 row-span-1' },
+];
+---
+
+<section id="galeria" class="section-padding gradient-section">
+  <div class="max-w-7xl mx-auto">
+    <!-- Section Header — staggered -->
+    <div class="text-center mb-16 reveal-stagger">
+      <div class="reveal-item">
+        <span class="inline-block text-brand-500 font-semibold text-sm tracking-widest uppercase mb-4">Galería</span>
+      </div>
+      <div class="reveal-item">
+        <h2 class="section-title mb-6">Momentos que inspiran</h2>
+      </div>
+      <div class="reveal-item">
+        <p class="section-subtitle">
+          Conoce nuestras instalaciones a través de imágenes que hablan por sí solas.
+        </p>
+      </div>
+    </div>
+
+    <!-- Masonry Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 auto-rows-[200px] md:auto-rows-[280px]">
+      {
+        fotos.map((foto, index) => (
+          <div
+            class={`relative rounded-2xl overflow-hidden group cursor-pointer ${foto.span} reveal-scale`}
+            style={`transition-delay: ${index * 80}ms`}
+          >
+            <img
+              src={foto.src}
+              alt={foto.alt}
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            />
+            <!-- Overlay hover -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+              <span class="text-white text-sm font-medium">{foto.alt}</span>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

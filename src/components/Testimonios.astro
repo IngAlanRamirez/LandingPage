@@ -1,0 +1,163 @@
+---
+const testimonios = [
+  {
+    nombre: 'María García',
+    texto: 'Un lugar increíble para ir en familia. Las instalaciones están muy bien cuidadas y el personal es súper amable. Mis hijos no querían irse.',
+    estrellas: 5,
+    fecha: 'Hace 2 semanas',
+  },
+  {
+    nombre: 'Carlos Hernández',
+    texto: 'Excelente relación calidad-precio. La habitación estándar es muy cómoda y el acceso al balneario la hace aún mejor. Volveremos sin duda.',
+    estrellas: 5,
+    fecha: 'Hace 1 mes',
+  },
+  {
+    nombre: 'Ana Martínez',
+    texto: 'El transporte desde CDMX es muy práctico. Llegamos sin complicaciones y pasamos un día espectacular. La comida del restaurante deliciosa.',
+    estrellas: 5,
+    fecha: 'Hace 3 semanas',
+  },
+  {
+    nombre: 'Roberto Sánchez',
+    texto: 'Celebramos el cumpleaños de mi mamá en el área de asadores. Rentamos mesas y sombrillas, todo perfecto. 100% recomendado.',
+    estrellas: 4,
+    fecha: 'Hace 2 meses',
+  },
+];
+
+const counters = [
+  { id: 'rating', valor: 4.8, decimal: 1, sufijo: '' },
+  { id: 'reviews', valor: 500, sufijo: '+' },
+  { id: 'years', valor: 15, sufijo: '+' },
+  { id: 'recommend', valor: 98, sufijo: '%' },
+];
+---
+
+<section class="section-padding bg-white overflow-hidden">
+  <div class="max-w-7xl mx-auto">
+    <!-- Section Header — staggered -->
+    <div class="text-center mb-16 reveal-stagger">
+      <div class="reveal-item">
+        <span class="inline-block text-brand-500 font-semibold text-sm tracking-widest uppercase mb-4">Testimonios</span>
+      </div>
+      <div class="reveal-item">
+        <h2 class="section-title mb-6">Lo que dicen nuestros huéspedes</h2>
+      </div>
+      <div class="reveal-item">
+        <p class="section-subtitle">
+          La opinión de quienes ya vivieron la experiencia Flamingos.
+        </p>
+      </div>
+    </div>
+
+    <!-- Testimonials Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+      {
+        testimonios.map((test, index) => (
+          <article
+            class="p-8 rounded-3xl border border-brand-100/60 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1 reveal"
+            style={`transition-delay: ${index * 100}ms`}
+          >
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex gap-1">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <svg
+                    class={`w-5 h-5 ${i < test.estrellas ? 'text-amber-400' : 'text-slate-200'}`}
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                  </svg>
+                ))}
+              </div>
+              <span class="text-xs text-slate-400 font-medium">{test.fecha}</span>
+            </div>
+            <p class="text-slate-600 leading-relaxed mb-6 text-[15px]">
+              "{test.texto}"
+            </p>
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full gradient-primary flex items-center justify-center text-white font-bold text-sm shrink-0">
+                {test.nombre.charAt(0)}
+              </div>
+              <div>
+                <p class="font-semibold text-slate-800 text-sm">{test.nombre}</p>
+                <p class="text-xs text-slate-400">Huésped verificado</p>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- Trust Indicators — contadores animados -->
+    <div id="counters-section" class="mt-16 md:mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 reveal">
+      {
+        counters.map((c) => (
+          <div class="text-center p-6 rounded-2xl bg-gradient-to-b from-brand-50/50 to-transparent border border-brand-100/40">
+            <div
+              class="counter-value text-3xl md:text-4xl font-bold bg-gradient-to-r from-brand-500 to-brand-600 bg-clip-text text-transparent mb-1"
+              data-target={c.valor}
+              data-decimal={c.decimal || 0}
+              data-suffix={c.sufijo}
+            >
+              0{c.sufijo}
+            </div>
+            <p class="text-xs text-slate-400 mt-2">
+              {c.id === 'rating' ? 'Calificación general' : ''}
+              {c.id === 'reviews' ? 'Reseñas en Google' : ''}
+              {c.id === 'years' ? 'Años de experiencia' : ''}
+              {c.id === 'recommend' ? 'Recomendaría' : ''}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="text-center mt-10 reveal">
+      <a
+        href="https://www.google.com/maps/place/Balneario+Flamingos/@19.414331,-99.160532,15z"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-brand-500 transition-colors duration-300"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+        Ver reseñas en Google Maps
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Animated counters
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseFloat(el.dataset.target);
+        const decimal = parseInt(el.dataset.decimal) || 0;
+        const suffix = el.dataset.suffix || '';
+        const duration = 2000;
+        const start = performance.now();
+
+        function animate(now) {
+          const elapsed = now - start;
+          const progress = Math.min(elapsed / duration, 1);
+          // Ease out cubic
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = target * eased;
+          el.textContent = current.toFixed(decimal) + suffix;
+          if (progress < 1) {
+            requestAnimationFrame(animate);
+          }
+        }
+        requestAnimationFrame(animate);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.counter-value').forEach(el => counterObserver.observe(el));
+</script>
