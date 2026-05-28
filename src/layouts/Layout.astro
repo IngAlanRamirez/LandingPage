@@ -15,6 +15,35 @@ const ogImage = 'https://balnearioflamingos.com/imgs/balneario-aerea.jpg';
 const siteName = 'Balneario Flamingos';
 const phone = '+527797961737';
 const coords = { lat: 19.85078, lng: -98.94876 };
+const lastUpdated = '2026-05-28';
+
+// Testimonios para el Review schema
+const reviews = [
+  {
+    author: 'María García',
+    reviewBody: 'Un lugar increíble para ir en familia. Las instalaciones están muy bien cuidadas y el personal es súper amable. Mis hijos no querían irse.',
+    ratingValue: 5,
+    datePublished: '2026-05-14',
+  },
+  {
+    author: 'Carlos Hernández',
+    reviewBody: 'Excelente relación calidad-precio. La habitación estándar es muy cómoda y el acceso al balneario la hace aún mejor. Volveremos sin duda.',
+    ratingValue: 5,
+    datePublished: '2026-04-28',
+  },
+  {
+    author: 'Ana Martínez',
+    reviewBody: 'El transporte desde CDMX es muy práctico. Llegamos sin complicaciones y pasamos un día espectacular. La comida del restaurante deliciosa.',
+    ratingValue: 5,
+    datePublished: '2026-05-07',
+  },
+  {
+    author: 'Roberto Sánchez',
+    reviewBody: 'Celebramos el cumpleaños de mi mamá en el área de asadores. Rentamos mesas y sombrillas, todo perfecto. 100% recomendado.',
+    ratingValue: 4,
+    datePublished: '2026-03-28',
+  },
+];
 
 // JSON-LD construido en frontmatter para evitar problemas de interpolación en <script>
 const localBusinessJson = JSON.stringify({
@@ -31,6 +60,7 @@ const localBusinessJson = JSON.stringify({
   priceRange: '$',
   currenciesAccepted: 'MXN',
   paymentAccepted: ['Visa', 'Mastercard', 'Efectivo'],
+  dateModified: lastUpdated,
   address: {
     "@type": "PostalAddress",
     streetAddress: 'Autopista México-Pachuca km. 53, Tepojaco',
@@ -63,6 +93,40 @@ const localBusinessJson = JSON.stringify({
     { "@type": "State", name: 'Hidalgo' },
     { "@type": "State", name: 'Estado de México' },
   ],
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: 4.8,
+    bestRating: 5,
+    reviewCount: 500,
+  },
+  review: reviews.map(r => ({
+    "@type": "Review",
+    author: { "@type": "Person", name: r.author },
+    reviewBody: r.reviewBody,
+    datePublished: r.datePublished,
+    reviewRating: {
+      "@type": "Rating",
+      ratingValue: r.ratingValue,
+      bestRating: 5,
+    },
+  })),
+}, null, 2);
+
+const webPageJson = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": canonical,
+  name: siteName,
+  url: canonical,
+  dateModified: lastUpdated,
+  datePublished: '2026-05-28',
+  inLanguage: 'es-MX',
+  isPartOf: {
+    "@type": "WebSite",
+    "@id": canonical,
+    name: siteName,
+    url: canonical,
+  },
 }, null, 2);
 
 const faqJson = JSON.stringify({
@@ -71,34 +135,50 @@ const faqJson = JSON.stringify({
   mainEntity: [
     {
       "@type": "Question",
-      name: '¿Cuánto cuesta la entrada al balneario?',
+      name: '¿Cuánto cuesta la entrada al balneario Flamingos en Tizayuca?',
       acceptedAnswer: {
         "@type": "Answer",
-        text: 'Los precios varían según la temporada. Las habitaciones van desde $1,250 por noche e incluyen acceso al balneario. Contáctanos por WhatsApp para precios actualizados.',
+        text: 'El acceso al balneario es gratuito para huéspedes del hotel. Las habitaciones van desde $1,250 por noche (Sencilla) hasta $2,900 (Flamicasa para 8 personas). Para visitantes sin hospedaje, contáctanos por WhatsApp para precios de día de sol actualizados.',
       },
     },
     {
       "@type": "Question",
-      name: '¿A qué distancia está de CDMX?',
+      name: '¿Cómo llegar a Balneario Flamingos desde CDMX en auto o transporte público?',
       acceptedAnswer: {
         "@type": "Answer",
-        text: 'Balneario Flamingos está a solo 1 hora de la Ciudad de México por la Autopista México-Pachuca.',
+        text: 'En auto: toma la Autopista México-Pachuca (MEX-85D) hasta el km. 53, salida Tepojaco, Tizayuca. El viaje dura aproximadamente 1 hora desde el centro de CDMX. En transporte público: hay transporte desde el Metro Indios Verdes con destino a Tizayuca, y de ahí un corto taxi hasta el balneario.',
       },
     },
     {
       "@type": "Question",
-      name: '¿Tienen estacionamiento?',
+      name: '¿Cuál es el horario de Balneario Flamingos?',
       acceptedAnswer: {
         "@type": "Answer",
-        text: 'Sí, contamos con estacionamiento amplio y vigilado para nuestros huéspedes.',
+        text: 'Abierto todos los días de 8:30 AM a 5:30 PM, incluyendo fines de semana y días festivos. El hotel recibe huéspedes las 24 horas con entrada a partir de las 3:00 PM y salida a las 12:00 PM.',
       },
     },
     {
       "@type": "Question",
-      name: '¿Se pueden hacer eventos y fiestas?',
+      name: '¿Cuánto cuesta la renta de asadores y mobiliario en Flamingos?',
       acceptedAnswer: {
         "@type": "Answer",
-        text: 'Sí, tenemos áreas para eventos familiares y empresariales. Consulta disponibilidad y paquetes por WhatsApp.',
+        text: 'Contamos con renta de mesas, sombrillas y asadores. El depósito para instalaciones es de $300. Para precios actualizados de renta de mobiliario y paquetes para grupos, escríbenos por WhatsApp.',
+      },
+    },
+    {
+      "@type": "Question",
+      name: '¿Balneario Flamingos tiene estacionamiento y es seguro?',
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: 'Sí, contamos con estacionamiento amplio, vigilado y gratuito para todos nuestros huéspedes y visitantes.',
+      },
+    },
+    {
+      "@type": "Question",
+      name: '¿Qué habitaciones tiene el Hotel Flamingos y cuánto cuestan?',
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: 'Ofrecemos 9 tipos de alojamiento: Sencilla ($1,250, 2 pers.), Estándar ($1,400, 2 pers.), Doble ($1,900, 4 pers.), Estándar Doble ($2,050, 4 pers.), Triple ($2,400, 6 pers.), Estándar Triple ($2,550, 6 pers.), Junior Suite ($1,500, 2 pers.), Suite ($1,750, 3 pers.) y Flamicasa ($2,900, 8 pers.). Persona adicional: $380.',
       },
     },
   ],
@@ -149,8 +229,11 @@ const faqJson = JSON.stringify({
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..900,0..100&family=Sora:wght@300..800&display=swap" fetchpriority="high" />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..900,0..100&family=Sora:wght@300..800&display=swap" rel="stylesheet" />
 
-    <!-- Schema.org LocalBusiness -->
+    <!-- Schema.org LocalBusiness + AggregateRating + Review -->
     <script type="application/ld+json" set:html={localBusinessJson}></script>
+
+    <!-- Schema.org WebPage (freshness) -->
+    <script type="application/ld+json" set:html={webPageJson}></script>
 
     <!-- Schema.org FAQ -->
     <script type="application/ld+json" set:html={faqJson}></script>
