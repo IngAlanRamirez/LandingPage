@@ -2,9 +2,107 @@
 interface Props {
   title?: string;
   description?: string;
+  canonical?: string;
 }
 
-const { title = 'Balneario Flamingos — Tu oasis a 1 hora de CDMX', description = 'Hotel, balneario y camping en Tizayuca, Hidalgo. Habitaciones desde $950, albercas, áreas verdes y diversión para toda la familia.' } = Astro.props;
+const {
+  title = 'Balneario Flamingos — Hotel, Balneario y Camping en Tizayuca, Hidalgo',
+  description = 'Hotel, balneario y camping en Tizayuca, Hidalgo, a solo 1 hora de CDMX. Habitaciones desde $1,250, albercas, áreas verdes, asadores y diversión para toda la familia. Vive el mejor balneario cerca de CDMX.',
+  canonical = 'https://balnearioflamingos.com',
+} = Astro.props;
+
+const ogImage = 'https://balnearioflamingos.com/imgs/balneario-aerea.jpg';
+const siteName = 'Balneario Flamingos';
+const phone = '+527797961737';
+const coords = { lat: 19.85078, lng: -98.94876 };
+
+// JSON-LD construido en frontmatter para evitar problemas de interpolación en <script>
+const localBusinessJson = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": canonical,
+  name: siteName,
+  description: 'Balneario, hotel y camping en Tizayuca, Hidalgo. Albercas, habitaciones, áreas verdes, asadores y eventos. A solo 1 hora de CDMX.',
+  url: canonical,
+  telephone: phone,
+  email: 'contacto@balnearioflamingos.com',
+  image: ogImage,
+  logo: `${canonical}/imgs/logo-top.png`,
+  priceRange: '$',
+  currenciesAccepted: 'MXN',
+  paymentAccepted: ['Visa', 'Mastercard', 'Efectivo'],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: 'Autopista México-Pachuca km. 53, Tepojaco',
+    addressLocality: 'Tizayuca',
+    addressRegion: 'Hidalgo',
+    postalCode: '43810',
+    addressCountry: 'MX',
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: coords.lat,
+    longitude: coords.lng,
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '08:30',
+      closes: '17:30',
+    },
+  ],
+  sameAs: [
+    'https://www.facebook.com/pages/Flamingos/182011585179358',
+    'https://twitter.com/Flamingos_',
+    `https://wa.me/${phone}`,
+  ],
+  hasMap: `https://www.google.com/maps/place/${coords.lat},${coords.lng}`,
+  areaServed: [
+    { "@type": "City", name: 'Ciudad de México' },
+    { "@type": "State", name: 'Hidalgo' },
+    { "@type": "State", name: 'Estado de México' },
+  ],
+}, null, 2);
+
+const faqJson = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: '¿Cuánto cuesta la entrada al balneario?',
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: 'Los precios varían según la temporada. Las habitaciones van desde $1,250 por noche e incluyen acceso al balneario. Contáctanos por WhatsApp para precios actualizados.',
+      },
+    },
+    {
+      "@type": "Question",
+      name: '¿A qué distancia está de CDMX?',
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: 'Balneario Flamingos está a solo 1 hora de la Ciudad de México por la Autopista México-Pachuca.',
+      },
+    },
+    {
+      "@type": "Question",
+      name: '¿Tienen estacionamiento?',
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: 'Sí, contamos con estacionamiento amplio y vigilado para nuestros huéspedes.',
+      },
+    },
+    {
+      "@type": "Question",
+      name: '¿Se pueden hacer eventos y fiestas?',
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: 'Sí, tenemos áreas para eventos familiares y empresariales. Consulta disponibilidad y paquetes por WhatsApp.',
+      },
+    },
+  ],
+}, null, 2);
 ---
 
 <!DOCTYPE html>
@@ -12,20 +110,50 @@ const { title = 'Balneario Flamingos — Tu oasis a 1 hora de CDMX', description
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Meta tags esenciales -->
+    <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content="balneario, hotel, tizayuca, hidalgo, flamingos, albercas, camping, vacaciones" />
-    <meta name="author" content="Balneario Flamingos" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+
+    <!-- Canonical -->
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content={siteName} />
+
+    <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Mobile / PWA -->
+    <meta name="theme-color" content="#FF007B" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!-- Google Fonts: Fraunces + Sora -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..900,0..100&family=Sora:wght@300..800&display=swap" fetchpriority="high" />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..900,0..100&family=Sora:wght@300..800&display=swap" rel="stylesheet" />
+
+    <!-- Schema.org LocalBusiness -->
+    <script type="application/ld+json" set:html={localBusinessJson}></script>
+
+    <!-- Schema.org FAQ -->
+    <script type="application/ld+json" set:html={faqJson}></script>
   </head>
   <body class="overflow-x-hidden">
     <slot />
